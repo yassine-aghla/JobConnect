@@ -13,7 +13,10 @@ import java.util.List;
 @Repository
 public interface JobOfferRepository extends JpaRepository<JobOffer , Long> {
 
-    @Query("SELECT j FROM JobOffer j where j.contractType=:contractType")
+    @Query("SELECT j FROM JobOffer j where j.contractType like %:contractType%")
      List<JobOffer> filtreBycontractType(@Param("contractType")ContractType contractType);
+
+    @Query("SELECT j from JobOffer j where j.Location like %:location% ")
+    List<JobOffer> filtreByLocation(@Param("location") String location);
 
 }

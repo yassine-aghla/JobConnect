@@ -2,9 +2,9 @@ package com.JobConnect.JobConnect.dto;
 
 import com.JobConnect.JobConnect.entity.Enums.ContractType;
 import com.JobConnect.JobConnect.entity.Enums.ExperienceLevel;
+import com.JobConnect.JobConnect.entity.Enums.OffreStatut;
 import lombok.Data;
 
-import java.time.LocalDateTime;
 
 @Data
 public class JobOfferDto {
@@ -16,5 +16,6 @@ public class JobOfferDto {
     private Double SalaryMin;
     private ContractType contractType;
     private ExperienceLevel experienceLevel;
+    private OffreStatut statut;
     private String dateDePublication;
 }

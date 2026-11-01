@@ -38,12 +38,16 @@ public class JobOffer {
     @Enumerated(EnumType.STRING)
     private ExperienceLevel experienceLevel;
 
+    @Enumerated(EnumType.STRING)
+    private OffreStatut statut;
+
     private LocalDateTime created_at;
 
     private LocalDateTime updated_at;
 
     @PrePersist
     protected void onCreate(){
+        this.statut=OffreStatut.ACTIVE;
         this.created_at=LocalDateTime.now();
 
     }

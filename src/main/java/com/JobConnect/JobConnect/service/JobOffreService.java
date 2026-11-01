@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 @RequiredArgsConstructor
 @Service
@@ -69,5 +70,12 @@ public class JobOffreService {
     {
         List<JobOffer> jobOfferListFiltres = jobOfferRepository.filtreBycontractType(type);
         return jobOfferListFiltres.stream().map(jobOfferMapper::toDto).toList();
+    }
+
+    public List<JobOfferDto> filtreByLocation(String Location)
+    {
+
+        List<JobOffer> jobOfferslocations=jobOfferRepository.filtreByLocation(Location);
+        return jobOfferslocations.stream().map(jobOfferMapper::toDto).toList();
     }
 }

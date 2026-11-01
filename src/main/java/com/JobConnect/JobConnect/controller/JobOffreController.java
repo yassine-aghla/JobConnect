@@ -32,7 +32,7 @@ public class JobOffreController {
         return ResponseEntity.ok(offres);
     }
 
-    @GetMapping("/filtre")
+    @GetMapping("/filtre/type")
     public ResponseEntity <List<JobOfferDto>> filtreByContractType(@RequestParam ContractType type)
     {
         List<JobOfferDto> jobfiltres = jobOffreService.filtreByTypeContract(type);
@@ -59,6 +59,12 @@ public class JobOffreController {
         return ResponseEntity.ok().body(updatedOffre);
     }
 
+    @GetMapping("/filtre/location")
+    public ResponseEntity <List<JobOfferDto>> filtreByLocation(@RequestParam String Location)
+    {
+        List<JobOfferDto> locationFiltres =jobOffreService.filtreByLocation(Location);
+        return ResponseEntity.ok(locationFiltres);
+    }
 
 
 }

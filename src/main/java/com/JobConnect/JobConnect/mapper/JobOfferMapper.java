@@ -17,6 +17,7 @@ public class JobOfferMapper {
         jobOffer.setSalaryMin(jobOfferDto.getSalaryMin());
         jobOffer.setLocation(jobOfferDto.getLocation());
         jobOffer.setExperienceLevel(jobOfferDto.getExperienceLevel());
+        jobOffer.setStatut(jobOfferDto.getStatut());
         return jobOffer;
     }
 
@@ -30,7 +31,7 @@ public class JobOfferMapper {
         jobOfferDto.setSalaryMin(jobOffer.getSalaryMin());
         jobOfferDto.setLocation(jobOffer.getLocation());
         jobOfferDto.setExperienceLevel(jobOffer.getExperienceLevel());
-
+        jobOfferDto.setStatut(jobOffer.getStatut());
         jobOfferDto.setDateDePublication(jobOffer.getDateDePublication());
 
         return jobOfferDto;
