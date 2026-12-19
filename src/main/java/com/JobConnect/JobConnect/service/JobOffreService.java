@@ -3,6 +3,7 @@ package com.JobConnect.JobConnect.service;
 
 import com.JobConnect.JobConnect.dto.JobOfferDto;
 import com.JobConnect.JobConnect.entity.Enums.ContractType;
+import com.JobConnect.JobConnect.entity.Enums.OffreStatut;
 import com.JobConnect.JobConnect.entity.JobOffer;
 import com.JobConnect.JobConnect.mapper.JobOfferMapper;
 import com.JobConnect.JobConnect.repository.JobOfferRepository;
@@ -77,5 +78,11 @@ public class JobOffreService {
 
         List<JobOffer> jobOfferslocations=jobOfferRepository.filtreByLocation(Location);
         return jobOfferslocations.stream().map(jobOfferMapper::toDto).toList();
+    }
+
+    public int changeStatut(Long id , OffreStatut newStatut)
+    {
+        JobOffer offer=jobOfferRepository.findById(id).orElseThrow(()->new RuntimeException("offre introuvable"));
+        return  jobOfferRepository.changeStatut(id,newStatut);
     }
 }

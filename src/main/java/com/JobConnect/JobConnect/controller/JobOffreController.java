@@ -2,6 +2,7 @@ package com.JobConnect.JobConnect.controller;
 
 import com.JobConnect.JobConnect.dto.JobOfferDto;
 import com.JobConnect.JobConnect.entity.Enums.ContractType;
+import com.JobConnect.JobConnect.entity.Enums.OffreStatut;
 import com.JobConnect.JobConnect.service.JobOffreService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.nio.file.LinkOption;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
@@ -64,6 +66,19 @@ public class JobOffreController {
     {
         List<JobOfferDto> locationFiltres =jobOffreService.filtreByLocation(Location);
         return ResponseEntity.ok(locationFiltres);
+    }
+
+    @PatchMapping("/changeStatut/{id}")
+
+    public ResponseEntity<Map<String,String>> changeStatut(@PathVariable Long id , @RequestParam OffreStatut statut)
+    {
+        jobOffreService.changeStatut(id, statut);
+
+        Map<String, String> reponseSucces = Map.of(
+            "status", "success",
+            "message", "Le statut a été changé avec succès !"
+        );
+        return ResponseEntity.ok(reponseSucces);
     }
 
 
